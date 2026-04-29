@@ -1,0 +1,35 @@
+<div class="favorites-list">
+
+  <h1>Favoritos</h1>
+
+  <div class="grid">
+    <div class="card" *ngFor="let fav of favorites">
+
+      <h2 class="clickable" (click)="goToDetail(fav)">
+        {{ fav.item?.name }}
+      </h2>
+
+      <p class="description">{{ fav.item?.description }}</p>
+
+      <div class="meta">
+        <span class="category">{{ fav.item?.category?.name }}</span>
+
+        <div class="tags">
+          <span *ngFor="let tag of fav.item?.tags" class="tag">
+            {{ tag.name }}
+          </span>
+        </div>
+      </div>
+
+      <div class="rating">
+        ⭐ {{ fav.averageRating | number:'1.1-1' }}
+      </div>
+
+      <button class="remove-btn" (click)="removeFavorite(fav)">
+        Quitar de favoritos
+      </button>
+
+    </div>
+  </div>
+
+</div>

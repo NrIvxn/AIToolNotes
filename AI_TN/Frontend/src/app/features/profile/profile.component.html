@@ -1,0 +1,33 @@
+<div class="profile">
+
+  <h1>Mi perfil</h1>
+
+  <div class="card" *ngIf="user">
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+
+      <label>
+        Nombre
+        <input type="text" formControlName="name" />
+      </label>
+
+      <label>
+        Email
+        <input type="email" formControlName="email" />
+      </label>
+
+      <button type="submit" [disabled]="form.invalid">
+        Guardar cambios
+      </button>
+
+    </form>
+
+    <hr />
+
+    <button class="logout-btn" (click)="logout()">
+      Cerrar sesión
+    </button>
+
+  </div>
+
+</div>

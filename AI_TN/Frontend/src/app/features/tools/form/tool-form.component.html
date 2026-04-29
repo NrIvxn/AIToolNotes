@@ -1,0 +1,50 @@
+<div class="tool-form">
+  <h1>{{ isEdit ? 'Editar herramienta' : 'Crear herramienta' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+
+    <label>
+      Nombre
+      <input type="text" formControlName="name" />
+    </label>
+
+    <label>
+      Descripción
+      <textarea formControlName="description"></textarea>
+    </label>
+
+    <label>
+      Categoría
+      <select formControlName="categoryId">
+        <option value="">Seleccione una categoría</option>
+        <option *ngFor="let c of categories" [value]="c.id">
+          {{ c.name }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Tags
+      <select formControlName="tags" multiple>
+        <option *ngFor="let t of tags" [value]="t.id">
+          {{ t.name }}
+        </option>
+      </select>
+    </label>
+
+    <label>
+      Pricing
+      <input type="text" formControlName="pricing" placeholder="Ej: Free, Freemium, Paid" />
+    </label>
+
+    <label>
+      Website
+      <input type="text" formControlName="website" placeholder="https://..." />
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">
+      {{ isEdit ? 'Guardar cambios' : 'Crear herramienta' }}
+    </button>
+
+  </form>
+</div>

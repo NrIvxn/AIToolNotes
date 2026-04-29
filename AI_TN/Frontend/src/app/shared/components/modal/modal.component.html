@@ -1,0 +1,31 @@
+<div
+  class="modal-backdrop"
+  *ngIf="modal.isOpen()"
+  (click)="closeBackdrop($event)"
+>
+  <div class="modal-window">
+    <h2 *ngIf="modal.options()?.title">{{ modal.options()?.title }}</h2>
+
+    <p *ngIf="modal.options()?.content">
+      {{ modal.options()?.content }}
+    </p>
+
+    <div class="actions">
+      <button
+        class="cancel"
+        *ngIf="modal.options()?.cancelText"
+        (click)="modal.cancel()"
+      >
+        {{ modal.options()?.cancelText }}
+      </button>
+
+      <button
+        class="confirm"
+        *ngIf="modal.options()?.confirmText"
+        (click)="modal.confirm()"
+      >
+        {{ modal.options()?.confirmText }}
+      </button>
+    </div>
+  </div>
+</div>

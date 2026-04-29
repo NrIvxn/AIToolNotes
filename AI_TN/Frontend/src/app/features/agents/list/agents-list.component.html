@@ -1,0 +1,69 @@
+<div class="agents-list">
+
+  <h1>Agentes</h1>
+
+  <!-- Filtros -->
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Buscar..."
+      [(ngModel)]="search"
+      (input)="applyFilters()"
+    />
+
+    <select [(ngModel)]="categoryId" (change)="applyFilters()">
+      <option value="">Categoría</option>
+      <option *ngFor="let c of categories" [value]="c.id">
+        {{ c.name }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="tagId" (change)="applyFilters()">
+      <option value="">Tag</option>
+      <option *ngFor="let t of tags" [value]="t.id">
+        {{ t.name }}
+      </option>
+    </select>
+
+    <button (click)="clearFilters()">Limpiar</button>
+  </div>
+
+  <!-- Lista -->
+  <div class="grid">
+    <div class="card" *ngFor="let agent of agents">
+
+      <h2 (click)="goToDetail(agent.id)" class="clickable">
+        {{ agent.name }}
+      </h2>
+
+      <p class="description">{{ agent.description }}</p>
+
+      <div class="meta">
+        <span class="category">{{ agent.category?.name }}</span>
+
+        <div class="tags">
+          <span *ngFor="let tag of agent.tags" class="tag">
+            {{ tag.name }}
+          </span>
+        </div>
+      </div>
+
+      <div class="rating">
+        ⭐ {{ agent.averageRating | number:'1.1-1' }}
+      </div>
+
+      <div class="actions">
+        <button (click)="toggleFavorite(agent)">
+          {{ agent.isFavorite ? '★ Favorito' : '☆ Favorito' }}
+        </button>
+
+        <button (click)="goToEdit(agent.id)">
+          Editar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

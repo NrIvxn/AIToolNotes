@@ -1,0 +1,32 @@
+<div class="tool-detail" *ngIf="tool">
+
+  <h1>{{ tool.name }}</h1>
+
+  <p class="description">{{ tool.description }}</p>
+
+  <div class="meta">
+    <span class="category">Categoría: {{ tool.category?.name }}</span>
+
+    <div class="tags">
+      <span *ngFor="let tag of tool.tags" class="tag">
+        {{ tag.name }}
+      </span>
+    </div>
+  </div>
+
+  <div class="rating">
+    <strong>Valoración media:</strong>
+    <span>{{ averageRating | number:'1.1-1' }} ⭐</span>
+  </div>
+
+  <div class="actions">
+    <button (click)="toggleFavorite()">
+      {{ isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
+    </button>
+
+    <button (click)="goToEdit()">
+      Editar herramienta
+    </button>
+  </div>
+
+</div>

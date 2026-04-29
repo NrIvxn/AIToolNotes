@@ -1,0 +1,30 @@
+<div class="dashboard">
+
+  <h1>Hola, {{ user()?.name }}</h1>
+  <p class="subtitle">Bienvenido de nuevo a AI Tool Notes</p>
+
+  <div class="stats-grid">
+
+    <div class="stat-card" (click)="goTo('/tools')">
+      <h2>{{ stats().tools }}</h2>
+      <p>Herramientas</p>
+    </div>
+
+    <div class="stat-card" (click)="goTo('/agents')">
+      <h2>{{ stats().agents }}</h2>
+      <p>Agentes</p>
+    </div>
+
+    <div class="stat-card" (click)="goTo('/favorites')">
+      <h2>{{ stats().favorites }}</h2>
+      <p>Favoritos</p>
+    </div>
+
+  </div>
+
+  <div class="quick-actions">
+    <button (click)="goTo('/tools/create')">➕ Nueva herramienta</button>
+    <button (click)="goTo('/agents/create')">🤖 Nuevo agente</button>
+  </div>
+
+</div>

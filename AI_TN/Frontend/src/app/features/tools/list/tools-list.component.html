@@ -1,0 +1,67 @@
+<div class="tools-list">
+
+  <h1>Herramientas</h1>
+
+  <div class="filters">
+
+    <input
+      type="text"
+      placeholder="Buscar..."
+      [(ngModel)]="search"
+      (input)="applyFilters()"
+    />
+
+    <select [(ngModel)]="categoryId" (change)="applyFilters()">
+      <option value="">Categoría</option>
+      <option *ngFor="let c of categories" [value]="c.id">
+        {{ c.name }}
+      </option>
+    </select>
+
+    <select [(ngModel)]="tagId" (change)="applyFilters()">
+      <option value="">Tag</option>
+      <option *ngFor="let t of tags" [value]="t.id">
+        {{ t.name }}
+      </option>
+    </select>
+
+    <button (click)="clearFilters()">Limpiar</button>
+  </div>
+
+  <div class="grid">
+    <div class="card" *ngFor="let tool of tools">
+
+      <h2 (click)="goToDetail(tool.id)" class="clickable">
+        {{ tool.name }}
+      </h2>
+
+      <p class="description">{{ tool.description }}</p>
+
+      <div class="meta">
+        <span class="category">{{ tool.category?.name }}</span>
+
+        <div class="tags">
+          <span *ngFor="let tag of tool.tags" class="tag">
+            {{ tag.name }}
+          </span>
+        </div>
+      </div>
+
+      <div class="rating">
+        ⭐ {{ tool.averageRating | number:'1.1-1' }}
+      </div>
+
+      <div class="actions">
+        <button (click)="toggleFavorite(tool)">
+          {{ tool.isFavorite ? '★ Favorito' : '☆ Favorito' }}
+        </button>
+
+        <button (click)="goToEdit(tool.id)">
+          Editar
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

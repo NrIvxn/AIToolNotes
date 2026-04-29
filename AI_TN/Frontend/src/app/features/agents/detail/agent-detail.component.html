@@ -1,0 +1,24 @@
+<div class="agent-detail" *ngIf="agent">
+  <h1>{{ agent.name }}</h1>
+
+  <p class="description">{{ agent.description }}</p>
+
+  <div class="meta">
+    <span class="category">Categoría: {{ agent.category?.name }}</span>
+
+    <div class="tags">
+      <span *ngFor="let tag of agent.tags" class="tag">
+        {{ tag.name }}
+      </span>
+    </div>
+  </div>
+
+  <div class="rating">
+    <strong>Valoración media:</strong>
+    <span>{{ averageRating | number:'1.1-1' }} ⭐</span>
+  </div>
+
+  <button class="favorite-btn" (click)="toggleFavorite()">
+    {{ isFavorite ? 'Quitar de favoritos' : 'Añadir a favoritos' }}
+  </button>
+</div>

@@ -1,0 +1,43 @@
+.sidebar {
+  width: 240px;
+  background: #f8f9fa;
+  border-right: 1px solid #e5e5e5;
+  height: 100vh;
+  padding: 1.5rem;
+  position: fixed;
+  left: 0;
+  top: 0;
+
+  nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+
+    h3 {
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: #666;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+
+      li {
+        padding: 0.4rem 0;
+        cursor: pointer;
+        color: #333;
+
+        &:hover {
+          color: #0078ff;
+        }
+
+        &.active {
+          font-weight: 700;
+          color: #0078ff;
+        }
+      }
+    }
+  }
+}
